@@ -1,29 +1,50 @@
-### Shashank G. Sharma
+![Shashank G. Sharma: spiking neural networks and neuromorphic hardware](./header.svg)
 
-Researcher, Neuromorphic Computing Lab @ TCS Research · Kolkata, India
+> Most neural networks compute on every input, all the time. Brains spend energy only when something changes.
+> I work on making silicon behave more like the second kind.
 
-M.Tech in Computer Science (AI specialization), IIIT-Delhi
+**Researcher, Neuromorphic Computing Lab @ TCS Research** · Kolkata, India
+M.Tech CS (AI), IIIT-Delhi
+
+[![Website](https://img.shields.io/badge/site-shashankgsharma.github.io-0d1117?style=flat-square&logo=githubpages&logoColor=white)](https://shashankgsharma.github.io/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-shashankgsharma-0d1117?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shashankgsharma)
+[![Email](https://img.shields.io/badge/email-shashank.0901sharma%40gmail.com-0d1117?style=flat-square&logo=gmail&logoColor=white)](mailto:shashank.0901sharma@gmail.com)
 
 ---
 
-I work on neuromorphic AI — spiking neural networks, hardware-aware training, and middleware abstractions that let SNN models port cleanly across neuromorphic hardware SDKs (snnTorch, Lava, Rockpool, Sinabs). Current focus: a framework-agnostic deployment pipeline that exports trained models via NIR and applies each target platform's native calibration, closing the accuracy gap caused by differing neuron dynamics across hardware.
+## ⚡ The problem I'm working on
 
-Prior work includes SNN architectures for EEG-based motor imagery classification, and a published paper on image/video processing for crowd energy quantification.
+An SNN trained in one framework rarely behaves the same on another chip. Each SDK and each piece of hardware has its own neuron dynamics, quantization and timing, so accuracy leaks at every port.
 
-- Research interests: spiking neural networks, neuromorphic hardware, hardware-aware AI, EEG-based BCI
-- Based in Kolkata, West Bengal, India
-- Email: shashank.0901sharma@gmail.com
-- Personal site: [shashankgsharma.github.io](https://shashankgsharma.github.io/)
+I'm building a **framework-agnostic deployment pipeline**. It exports trained models through [NIR](https://github.com/neuromorphs/NIR) and applies each target's native calibration, so the model that leaves training is the model that runs on silicon.
 
-### Skills
+```mermaid
+flowchart LR
+    A["Trained SNN<br/>snnTorch · Sinabs"] --> N(("NIR"))
+    N --> L["Lava<br/>Loihi 2"]
+    N --> R["Rockpool<br/>Xylo"]
+    N --> S["Sinabs<br/>Speck"]
+    L --> C{{"per-platform<br/>calibration"}}
+    R --> C
+    S --> C
+    C --> O["Matched accuracy<br/>on hardware"]
+```
 
-<p align="left">
-<a href="https://www.python.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/python-colored.svg" width="36" height="36" alt="Python" /></a><a href="https://pytorch.org/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/pytorch-colored.svg" width="36" height="36" alt="PyTorch" /></a><a href="https://docs.microsoft.com/en-us/cpp/?view=msvc-170" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/cplusplus-colored.svg" width="36" height="36" alt="C++" /></a><a href="https://git-scm.com/" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/git-colored.svg" width="36" height="36" alt="Git" /></a><a href="https://www.linux.org" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/skills/linux-colored.svg" width="36" height="36" alt="Linux" /></a>
-</p>
+## 🧠 Membrane state
 
-### Connect
+| | |
+|---|---|
+| **Now** | Hardware-portable SNN middleware · deploying SNNs on SynSense Xylo |
+| **Contributing** | [Open Neuromorphic](https://open-neuromorphic.org) · [`rockpool`](https://github.com/synsense/rockpool) |
+| **Previously** | SNNs for EEG motor-imagery classification · image/video processing for crowd energy quantification (published) |
+| **Interested in** | spiking networks · neuromorphic hardware · hardware-aware training · EEG-based BCI |
 
-<p align="left">
-<a href="https://github.com/shashank23088" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/github.svg" width="32" height="32" /></a>
-<a href="https://www.linkedin.com/in/shashankgsharma" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/danielcranney/readme-generator/main/public/icons/socials/linkedin.svg" width="32" height="32" /></a>
-</p>
+## 🔧 Stack
+
+[![Stack](https://skillicons.dev/icons?i=python,pytorch,cpp,linux,git&theme=dark)](https://skillicons.dev)
+
+`snnTorch` · `Lava` · `Rockpool` · `Sinabs` · `NIR` · `Xylo`
+
+---
+
+<sub>The header is a live spike raster: each row is a neuron and each tick a spike. The amber trace is a leaky integrate-and-fire membrane charging to threshold and resetting.</sub>
