@@ -1,50 +1,29 @@
-![Shashank G. Sharma: spiking neural networks and neuromorphic hardware](./header.svg)
+![Shashank G. Sharma, neuromorphic computing, TCS Research](./header.svg)
 
-> Most neural networks compute on every input, all the time. Brains spend energy only when something changes.
-> I work on making silicon behave more like the second kind.
+Research & Innovation Engineer, Neuromorphic Computing, **TCS Research**, Kolkata  
+M.Tech CSE (AI), IIIT Delhi
 
-**Researcher, Neuromorphic Computing Lab @ TCS Research** · Kolkata, India
-M.Tech CS (AI), IIIT-Delhi
+[Website](https://shashankgsharma.github.io/) · [LinkedIn](https://www.linkedin.com/in/shashankgsharma) · [ORCID](https://orcid.org/0009-0001-8159-2516) · [Email](mailto:shashank.0901sharma@gmail.com)
 
-[![Website](https://img.shields.io/badge/site-shashankgsharma.github.io-0d1117?style=flat-square&logo=githubpages&logoColor=white)](https://shashankgsharma.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-shashankgsharma-0d1117?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shashankgsharma)
-[![Email](https://img.shields.io/badge/email-shashank.0901sharma%40gmail.com-0d1117?style=flat-square&logo=gmail&logoColor=white)](mailto:shashank.0901sharma@gmail.com)
+I train spiking neural networks and make them keep their accuracy across frameworks and on real neuromorphic chips.
 
----
+### Now
 
-## ⚡ The problem I'm working on
+- **Cross-framework SNN portability.** A hardware-aware LIF neuron in snnTorch that emulates each target's dynamics (Lava-DL, Rockpool, Sinabs) during training. After NIR export, standard models lost up to 15 points (SHD: 78% → 63%), while hardware-aware models stayed within 0.5.
+- **Onto silicon.** Deploying these models on SynSense **Xylo** and **Speck**.
+- **Membrane-to-spike distillation.** Spike-only SNNs gain up to +12.7 points across six image datasets. Manuscript in preparation.
 
-An SNN trained in one framework rarely behaves the same on another chip. Each SDK and each piece of hardware has its own neuron dynamics, quantization and timing, so accuracy leaks at every port.
+### Selected
 
-I'm building a **framework-agnostic deployment pipeline**. It exports trained models through [NIR](https://github.com/neuromorphs/NIR) and applies each target's native calibration, so the model that leaves training is the model that runs on silicon.
+- **THOR × NeuroBench Challenge 2026.** Joint 3rd place, compute-efficiency track. Motor-imagery EEG SNN: 69.5% accuracy with 58.8k SynOps and 3.1 kB of memory.
+- **Pulse of the Crowd.** Crowd energy from audio and video. IEEE MIPR 2024 · [paper](https://doi.org/10.1109/MIPR62202.2024.00056)
+- **Pedestrian attribute recognition.** 2nd place, Vehant Smart City Challenge 2024 · [arXiv](https://arxiv.org/abs/2407.03305)
+- **Accident detection with vision–language models.** MIDAS Lab, IIIT Delhi × TU Darmstadt.
 
-```mermaid
-flowchart LR
-    A["Trained SNN<br/>snnTorch · Sinabs"] --> N(("NIR"))
-    N --> L["Lava<br/>Loihi 2"]
-    N --> R["Rockpool<br/>Xylo"]
-    N --> S["Sinabs<br/>Speck"]
-    L --> C{{"per-platform<br/>calibration"}}
-    R --> C
-    S --> C
-    C --> O["Matched accuracy<br/>on hardware"]
-```
+### Tools
 
-## 🧠 Membrane state
+**SNN:** snnTorch · Lava-DL · Rockpool · Sinabs · NIR · NeuroBench · SpikingJelly  
+**ML:** PyTorch · Hugging Face · LoRA/QLoRA · OpenCV  
+**General:** Python · C++ · Linux · Docker
 
-| | |
-|---|---|
-| **Now** | Hardware-portable SNN middleware · deploying SNNs on SynSense Xylo |
-| **Contributing** | [Open Neuromorphic](https://open-neuromorphic.org) · [`rockpool`](https://github.com/synsense/rockpool) |
-| **Previously** | SNNs for EEG motor-imagery classification · image/video processing for crowd energy quantification (published) |
-| **Interested in** | spiking networks · neuromorphic hardware · hardware-aware training · EEG-based BCI |
-
-## 🔧 Stack
-
-[![Stack](https://skillicons.dev/icons?i=python,pytorch,cpp,linux,git&theme=dark)](https://skillicons.dev)
-
-`snnTorch` · `Lava` · `Rockpool` · `Sinabs` · `NIR` · `Xylo`
-
----
-
-<sub>The header is a live spike raster: each row is a neuron and each tick a spike. The amber trace is a leaky integrate-and-fire membrane charging to threshold and resetting.</sub>
+Contributor to [Open Neuromorphic](https://open-neuromorphic.org).
